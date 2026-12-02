@@ -46,3 +46,6 @@ service = "universitypredict-admin-metrics"
 [[services]]
 binding = "CBT_SERVICE"
 service = "mysuneung-cbt-api"
+
+[[send_email]]
+name = "EMAIL"

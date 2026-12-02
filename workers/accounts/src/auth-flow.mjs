@@ -1,8 +1,8 @@
 // Production has no request-driven identity bypass. Adapters exist only at module-build boundaries.
-export function mountAuthFlow({loadConfig,initialize,popup,loginEmail,registerEmail,sendVerification,refreshIdentity,resetPassword,clearIdentity,account,submitSession,navigate,notifyTabs}){
+export function mountAuthFlow({loadConfig,initialize,popup,loginEmail,registerEmail,sendVerification,verifyOtp,refreshIdentity,resetPassword,clearIdentity,account,submitSession,navigate,notifyTabs}){
  const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),deleting=params.get('intent')==='delete';
  let config=null,configAt=0,identity=null,busy=false,stage='login',consented=false,resendAt=0,resendTimer=null;
- const labels={login:['다시 만나 반가워요','로그인하고 내 공부를 이어가요.','로그인'],register:['반가워요, 함께 시작해요','자주 쓰는 이메일로 가입해 주세요.','이메일로 가입하기'],consent:['거의 다 왔어요','처음 한 번만 확인해 주세요.','가입 완료하기'],verify:['메일함을 확인해 주세요','이메일을 인증하면 기록을 안전하게 보관할 수 있어요.',''],reset:['비밀번호를 잊었나요?','가입한 이메일로 변경 링크를 보내드릴게요.','변경 메일 받기'],resetSent:['메일함을 확인해 주세요','안내에 따라 새 비밀번호를 정해 주세요.',''],signed:['반가워요, 돌아왔네요','기록해 둔 공부를 이어가요.',''],delete:['계정을 삭제할까요?','가입한 방법으로 한 번 더 확인해 주세요.','이메일로 확인 후 삭제']};
+ const labels={login:['다시 만나 반가워요','로그인하고 내 공부를 이어가요.','로그인'],register:['반가워요, 함께 시작해요','자주 쓰는 이메일로 가입해 주세요.','이메일로 가입하기'],consent:['거의 다 왔어요','처음 한 번만 확인해 주세요.','가입 완료하기'],verify:['인증번호 6자리를 입력해 주세요','마이 수능에서 보낸 메일의 숫자 6자리를 입력하면 인증이 완료돼요.',''],reset:['비밀번호를 잊었나요?','가입한 이메일로 변경 링크를 보내드릴게요.','변경 메일 받기'],resetSent:['메일함을 확인해 주세요','안내에 따라 새 비밀번호를 정해 주세요.',''],signed:['반가워요, 돌아왔네요','기록해 둔 공부를 이어가요.',''],delete:['계정을 삭제할까요?','가입한 방법으로 한 번 더 확인해 주세요.','이메일로 확인 후 삭제']};
  const errors={
   'auth/popup-blocked':'브라우저에서 팝업을 허용하고 다시 눌러 주세요.','auth/popup-closed-by-user':'로그인 창을 닫았어요. 다시 시작할 수 있어요.',
   'auth/cancelled-popup-request':'열려 있는 Google 로그인 창을 확인해 주세요.','auth/unauthorized-domain':'mysuneung.com에서 다시 로그인해 주세요.',
@@ -23,7 +23,7 @@ export function mountAuthFlow({loadConfig,initialize,popup,loginEmail,registerEm
  function clearErrors(){for(const id of ['email','password','passwordConfirm','consent'])$('#'+id+'Error').textContent='';for(const e of document.querySelectorAll('[aria-invalid]'))e.removeAttribute('aria-invalid');say('');say('','#verifyMessage');}
  function enable(){
   const locked=busy||!config;
-  for(const e of document.querySelectorAll('#authForm input,#authForm button,#verificationPanel button,#resetSentPanel button,#authBack,#switchAccount,#openEmailSignup'))e.disabled=locked;
+  for(const e of document.querySelectorAll('#authForm input,#authForm button,#verificationPanel input,#verificationPanel button,#resetSentPanel button,#authBack,#switchAccount,#openEmailSignup'))e.disabled=locked;
   const emailActive=['login','register','reset','delete'].includes(stage),passActive=['login','register','delete'].includes(stage),consentActive=['register','consent'].includes(stage);
   $('#email').disabled=locked||!emailActive;$('#password').disabled=locked||!passActive;$('#togglePassword').disabled=locked||!passActive;
   $('#passwordConfirm').disabled=locked||stage!=='register';
@@ -63,9 +63,17 @@ export function mountAuthFlow({loadConfig,initialize,popup,loginEmail,registerEm
   if(!result.ok){const e=new Error(result.error||'로그인을 마치지 못했어요.');e.code=result.code;throw e;}
   await finish();
  }
- function cooldown(){clearInterval(resendTimer);resendAt=Date.now()+60000;const tick=()=>{const n=Math.ceil((resendAt-Date.now())/1000);$('#resendVerification').textContent=n>0?'다시 받기 · '+n+'초':'인증 메일 다시 받기';$('#resendVerification').disabled=busy||n>0;if(n<=0)clearInterval(resendTimer);};tick();resendTimer=setInterval(tick,1000);}
- async function mail(){await sendVerification(identity);cooldown();say('인증 메일을 보냈어요. 스팸함도 확인해 주세요.','#verifyMessage');}
- function verification(){setStage('verify',true);$('#verifyAddress').textContent=identity.email;}
+ function cooldown(){clearInterval(resendTimer);resendAt=Date.now()+60000;const tick=()=>{const n=Math.ceil((resendAt-Date.now())/1000);$('#resendVerification').textContent=n>0?'다시 받기 · '+n+'초':'인증번호 다시 받기';$('#resendVerification').disabled=busy||n>0;if(n<=0)clearInterval(resendTimer);};tick();resendTimer=setInterval(tick,1000);}
+ async function mail(){
+  await fresh();
+  let result=await sendVerification(identity,config.login_csrf);
+  if(result?.code==='LOGIN_CSRF'){await fresh(true);result=await sendVerification(identity,config.login_csrf);}
+  if(result&&result.already_verified){await exchange(consented);return;}
+  if(result&&!result.ok){const e=new Error(result.error||'인증번호를 보내지 못했어요.');e.code=result.code;throw e;}
+  cooldown();say('마이 수능에서 6자리 인증번호를 보냈어요. 메일함(스팸함 포함)을 확인해 주세요.','#verifyMessage');
+  const otpInput=$('#otpCode');if(otpInput){otpInput.value='';otpInput.focus();}
+ }
+ function verification(){setStage('verify',true);$('#verifyAddress').textContent=identity.email;const otpInput=$('#otpCode');if(otpInput)otpInput.value='';}
  async function removeAccount(){
   if($('#deleteConfirm').value!=='계정 삭제')throw Error('‘계정 삭제’를 정확하게 입력해 주세요.');
   await account.api('delete',{id_token:await identity.getToken(),confirm:'계정 삭제'});
@@ -98,8 +106,11 @@ export function mountAuthFlow({loadConfig,initialize,popup,loginEmail,registerEm
    if(from==='register'){consented=true;identity=await registerEmail($('#email').value,$('#password').value);$('#password').value='';$('#passwordConfirm').value='';verification();await mail();return;}
    identity=await loginEmail($('#email').value,$('#password').value);$('#password').value='';
    if(from==='delete'){await removeAccount();return;}
-   if(!identity.verified){verification();say('전에 받은 인증 메일을 확인해 주세요. 메일이 없다면 다시 받을 수 있어요.','#verifyMessage');return;}
-   await exchange(false);
+   try{await exchange(false);}
+   catch(err){
+    if(err.code==='EMAIL_NOT_VERIFIED'){verification();await mail();return;}
+    throw err;
+   }
   }catch(e){error(e,stage==='verify'?'#verifyMessage':'#authMessage');}
   finally{busyState(false);}
  };
@@ -111,12 +122,28 @@ export function mountAuthFlow({loadConfig,initialize,popup,loginEmail,registerEm
   catch(e){error(e);identity=null;try{await clearIdentity();}catch{}}
   finally{busyState(false);}
  };
- $('#checkVerification').onclick=async()=>{
-  if(busy||!identity)return;busyState(true);say('','#verifyMessage');
-  try{identity=await refreshIdentity(identity);if(!identity.verified){say('아직 인증 전이에요. 메일의 인증 버튼을 누른 뒤 다시 확인해 주세요.','#verifyMessage');return;}await exchange(consented);}
+ async function submitOtp(){
+  if(busy||!identity)return;
+  const otpInput=$('#otpCode');
+  const code=(otpInput?.value||'').replace(/\D+/g,'');
+  if(!/^\d{6}$/.test(code)){say('6자리 숫자로 된 인증번호를 입력해 주세요.','#verifyMessage');otpInput?.focus();return;}
+  busyState(true);say('','#verifyMessage');
+  try{
+   await fresh();
+   let result=await verifyOtp(identity,code,config.login_csrf);
+   if(result?.code==='LOGIN_CSRF'){await fresh(true);result=await verifyOtp(identity,code,config.login_csrf);}
+   if(!result?.ok){const e=new Error(result?.error||'인증번호를 다시 확인해 주세요.');e.code=result?.code;throw e;}
+   await exchange(consented);
+  }
   catch(e){error(e,'#verifyMessage');if(e.code==='RECENT_LOGIN_REQUIRED'){const email=identity?.email;identity=null;try{await clearIdentity();}catch{}setStage('login',true);$('#email').value=email||'';error(e);}}
   finally{busyState(false);}
- };
+ }
+ $('#checkVerification').onclick=submitOtp;
+ const otpInputEl=$('#otpCode');
+ if(otpInputEl){
+  otpInputEl.oninput=()=>{otpInputEl.value=otpInputEl.value.replace(/\D+/g,'').slice(0,6);};
+  otpInputEl.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submitOtp();}};
+ }
  $('#resendVerification').onclick=async()=>{if(busy||!identity||Date.now()<resendAt)return;busyState(true);try{await mail();}catch(e){error(e,'#verifyMessage');}finally{busyState(false);}};
  $('#togglePassword').onclick=()=>{const open=$('#password').type==='password';$('#password').type=open?'text':'password';$('#togglePassword').textContent=open?'숨기기':'보기';$('#togglePassword').setAttribute('aria-label',open?'비밀번호 숨기기':'비밀번호 보기');$('#togglePassword').setAttribute('aria-pressed',String(open));};
  $('#openEmailSignup').onclick=()=>reset('register');$('#forgotPassword').onclick=()=>reset('reset');$('#authBack').onclick=()=>reset();$('#changeGoogle').onclick=()=>reset();$('#switchAccount').onclick=()=>reset();$('#verifyBack').onclick=()=>reset();$('#resetToLogin').onclick=()=>reset();$('#authRetry').onclick=()=>location.reload();

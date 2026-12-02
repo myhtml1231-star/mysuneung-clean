@@ -1,4 +1,5 @@
 import {authorizeBridge,exchangeBridge} from './bridge.mjs';
+import {handleEmailOtpRoute,verifyIdentityWithEmailOtp} from './email-otp.mjs';
 import { HttpError,fail,randomToken,hash,cookie,cookieHeader,SESSION_COOKIE,LOGIN_COOKIE,CONSENT_VERSION,sessionCSRF,originGuard,readBody,verifyIdentity,privateJSON,sessionFor,rateLimit } from './security.mjs';
 import { KINDS,text,integer,applyOperations,pullRecords,pack,reconstruct } from './records.mjs';
 import firebaseConfig from '../public/account-assets/firebase-config.json';
@@ -18,7 +19,7 @@ function clearCookie(){return cookieHeader(SESSION_COOKIE,'',0);}
 function deviceLabel(req){const s=req.headers.get('User-Agent')||'';return (/Edg\//.test(s)?'Edge':/Firefox\//.test(s)?'Firefox':/Chrome\//.test(s)?'Chrome':/Safari\//.test(s)?'Safari':'브라우저')+' · '+(/Android/.test(s)?'Android':/iPhone|iPad/.test(s)?'iOS':/Windows/.test(s)?'Windows':/Mac OS/.test(s)?'Mac':'기타 기기');}
 // Dependency injection is used exclusively by module tests. No request/header/env flag can bypass verification.
 export function createHandler(deps={}){
- const verify=deps.verifyIdentity||verifyIdentity,externalFetch=deps.fetch||fetch;
+ const verify=deps.verifyIdentity||verifyIdentityWithEmailOtp,externalFetch=deps.fetch||fetch;
  return {
  async fetch(request,env,ctx){
   const url=new URL(request.url);
@@ -36,6 +37,9 @@ export function createHandler(deps={}){
     if(route==='health'&&method==='GET')return privateJSON({ok:true,version:VERSION,client_revision:CLIENT_REVISION,auth:'firebase-google-and-verified-email',storage:'cloudflare-d1',ready:!!env.DB});
     if(route==='config'&&method==='GET'){
      const nonce=randomToken();return privateJSON({ok:true,version:VERSION,consent_version:CONSENT_VERSION,firebase:firebaseConfig,providers:['google.com','password'],login_csrf:nonce},200,{'Set-Cookie':cookieHeader(LOGIN_COOKIE,nonce,600)});
+    }
+    if(route==='email-otp/send'||route==='email-otp/verify'){
+     return await handleEmailOtpRoute(request,env,route,deps);
     }
     if(route==='session'&&method==='GET'){
      try{const s=await sessionFor(request,env);return privateJSON({ok:true,user:publicUser(s),csrf:s.csrf,expires_at:s.expires_at});}

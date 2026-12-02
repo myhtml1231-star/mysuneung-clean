@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 256 256" width="256" height="256">
+  <title>마이 수능</title>
+  <rect x="0" y="0" width="256" height="256" fill="#EAE2D3"/>
+  <path d="M46 96 C70 84, 102 88, 128 106 C154 88, 186 84, 210 96 L210 184 C186 172, 154 176, 128 192 C102 176, 70 172, 46 184 Z" fill="none" stroke="#4F3824" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="128" y1="106" x2="128" y2="192" stroke="#4F3824" stroke-width="10" stroke-linecap="round"/>
+  <path d="M188 54 L208 72 L154 134 L130 140 L135 116 Z" fill="#EAE2D3" stroke="#4F3824" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="176" y1="68" x2="196" y2="86" stroke="#4F3824" stroke-width="10" stroke-linecap="round"/>
+</svg>
