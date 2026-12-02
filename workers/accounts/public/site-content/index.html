@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수능기출 - 기출 문제 풀이와 학습 기록</title><meta name="description" content="국어·수학·영어·한국사와 과학·사회탐구 기출을 찾아 풀고, 답안 채점과 필기·오답 메모로 복습하세요."><link rel="canonical" href="https://mysuneung.com/">
+  <link rel="icon" type="image/png" href="/account-assets/site-favicon-20261119.png" />
+  <style>.site-footer{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;padding:32px 24px;font-size:16px}.site-footer a{color:#514b43;text-decoration:none}
+
+/* 팝업 전체 오버레이 */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* 숨김 처리 */
+.hidden {
+  display: none !important;
+}
+
+/* 팝업 박스 */
+.popup-box {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 420px;
+  position: relative;
+  animation: fadeIn 0.25s ease-out;
+}
+
+/* 닫기 버튼 */
+.popup-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #555;
+}
+
+.today-btn {
+  margin-top: 14px;
+  width: 100%;
+  padding: 12px;
+  background: #f4b733;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  color: white;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+ .error-report-wrapper {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.btn-danger {
+  background: #ff4d4d;
+  color: white !important;
+  border: 1px solid #ff3333;
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 16px;
+  display: inline-block;
+  transition: 0.2s;
+}
+
+.btn-danger:hover {
+  background: #e63939;
+  border-color: #d62828;
+  transform: translateY(-2px);
+}
+
+    header img {
+  width: 40px;   /* 원하는 크기로 조절 가능 */
+  height: 40px;
+  object-fit: contain;  /* 이미지 비율 유지 */
+  margin-bottom: 5px;
+}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --accent: #F4B733;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      font-family: "Inter", "Noto Sans KR", sans-serif;
+      background: #ffffff;
+      color: #374151;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 50;
+    }
+
+    .header-bar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "brand nav actions"
+        ". search .";
+      align-items: center;
+      width: 100%;
+      column-gap: 22px;
+      row-gap: 15px;
+    }
+
+    .header-bar > .brand {
+      grid-area: brand;
+    }
+
+    .header-bar > nav.nav {
+      grid-area: nav;
+    }
+
+    .header-bar > .header-actions {
+      grid-area: actions;
+    }
+
+    .header-search-row {
+      grid-area: search;
+      width: min(700px, 100%);
+      justify-self: center;
+      position: relative;
+      z-index: 55;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .brand-text {
+      font-weight: bold;
+      font-size: 18px;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    nav.nav {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-item {
+      position: relative;
+      font-weight: 700;
+      font-size: 15px;
+      color: #111827;
+      cursor: pointer;
+      padding: 8px 10px;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dropdown-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      display: none;
+      background: var(--card);
+      padding: 12px 14px;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(6, 10, 15, 0.08);
+      z-index: 90;
+      min-width: 190px;
+    }
+
+    .quick-panel {
+      background: #fff9ec;
+      border: 1px solid rgba(244, 183, 51, 0.3);
+      border-radius: 16px;
+      padding: 16px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      box-shadow: 0 8px 24px rgba(244, 183, 51, 0.12);
+    }
+
+    .quick-panel.open {
+      display: flex;
+    }
+
+    .quick-panel__label {
+      font-weight: 800;
+      color: #b45309;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-panel__buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .quick-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 183, 51, 0.5);
+      background: white;
+      color: #92400e;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quick-chip:hover,
+    .quick-chip:focus {
+      background: var(--accent);
+      color: white;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(244, 183, 51, 0.25);
+    }
+
+    .quick-close {
+      margin-left: auto;
+      background: none;
+      border: none;
+      font-size: 16px;
+      color: #92400e;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    .quick-close:hover,
+    .quick-close:focus {
+      background: rgba(244, 183, 51, 0.12);
+      outline: none;
+    }
+
+    .nav-item.open > .dropdown-panel {
+      display: block;
+    }
+
+    .year-menu {
+      margin-bottom: 6px;
+    }
+
+    .year-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .year-item {
+      position: relative;
+      font-size: 14px;
+      color: #333;
+      padding: 6px 10px;
+      border-radius: 8px;
+      width: fit-content;
+      cursor: pointer;
+      background: transparent;
+      white-space: nowrap;
+    }
+
+    .year-item:hover {
+      color: var(--accent);
+      background: rgba(244, 183, 51, 0.06);
+    }
+
+    .submenu {
+      position: absolute;
+      top: -6px;
+      left: calc(100% + 8px);
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(6, 10, 15, 0.08);
+      display: none;
+      flex-direction: column;
+      z-index: 200;
+      min-width: 120px;
+    }
+
+    .submenu div {
+      padding: 6px 0;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .submenu a {
+      color: inherit;
+      text-decoration: none;
+      display: block;
+      padding: 0 2px;
+    }
+
+    .submenu div:hover {
+      color: var(--accent);
+    }
+
+    .year-item.active > .submenu {
+      display: flex;
+    }
+
+    .dropdown-panel a {
+      display: block;
+      padding: 8px 10px;
+      font-size: 14px;
+      color: #333;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background .12s, color .12s;
+      white-space: nowrap;
+    }
+
+    .dropdown-panel a:hover {
+      background: #f5f6f7;
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f3f4f6;
+      padding: 13px 20px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .search-box > span {
+      font-size: 20px;
+      line-height: 1;
+      flex: none;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 16px;
+      color: #4b5563;
+      padding: 2px 0;
+    }
+
+    .search-box input::placeholder {
+      color: #9ca3af;
+    }
+
+    .search-results {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e5e7eb;
+      max-height: 320px;
+      overflow: auto;
+      display: none;
+      z-index: 120;
+    }
+
+    .search-results.open {
+      display: block;
+    }
+
+    .search-result-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f3f4f6;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:hover,
+    .search-result-item:focus {
+      background: #fff9ec;
+      outline: none;
+    }
+
+    .search-result-title {
+      font-weight: 700;
+      color: #111827;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(244, 183, 51, 0.12);
+      color: #d97706;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .search-result-sub {
+      font-size: 14px;
+      color: #374151;
+      font-weight: 650;
+    }
+
+    .search-badge--type {
+      background: #eef2ff;
+      color: #4f46e5;
+    }
+
+    .search-result-meta {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .search-summary {
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #6b7280;
+      background: #f9fafb;
+      border-bottom: 1px solid #eef0f2;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .search-empty {
+      padding: 16px 14px;
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.7;
+    }
+
+    .search-result-item.active,
+    .search-result-item:hover,
+    .search-result-item:focus {
+      background: #fff7df;
+      outline: none;
+    }
+
+    .search-results {
+      max-height: min(430px, 68vh);
+    }
+
+    @media (max-width: 860px) {
+      .header-search-row {
+        width: 100%;
+      }
+      .search-box {
+        min-width: 0;
+        width: 100%;
+      }
+      .search-results {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        width: auto;
+        max-height: 62vh;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 80vh;
+      padding: 60px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 1000px;
+      height: 600px;
+      background: linear-gradient(to top right, rgba(255, 200, 87, 0.15), rgba(244, 183, 51, 0.05), rgba(255, 250, 200, 0.1));
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(244, 183, 51, 0.1);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 32px;
+      animation: fadeInDown 0.7s ease-out;
+    }
+
+    .hero-tag::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: 80px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      color: var(--accent);
+      letter-spacing: -1px;
+      animation: fadeInUp 0.8s ease-out 0.1s both;
+    }
+
+    .hero h1 br {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero h1 br {
+        display: block;
+      }
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #6b7280;
+      max-width: 640px;
+      margin-bottom: 40px;
+      line-height: 1.6;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+    }
+
+    .hero-guide {
+      position: absolute;
+      left: 50%;
+      bottom: 32px;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #f3f4f6;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+      border-radius: 16px;
+      padding: 18px 20px;
+      width: min(720px, 90vw);
+      display: none;
+      gap: 12px;
+      align-items: flex-start;
+      z-index: 20;
+      text-align: left;
+      animation: fadeInUp 0.4s ease;
+      align-self: center;
+    }
+
+    .hero-guide.show {
+      display: flex;
+    }
+
+    .hero-guide-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(244, 183, 51, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #c27803;
+      flex-shrink: 0;
+    }
+
+    .hero-guide-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: #374151;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .hero-guide-strong {
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .hero-guide-close {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: #9ca3af;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      align-self: flex-start;
+    }
+
+    .hero-guide-close:hover,
+    .hero-guide-close:focus-visible {
+      background: #f3f4f6;
+      color: #4b5563;
+      outline: none;
+    }
+
+    .visit-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 26px 0 6px;
+      width: min(720px, 100%);
+    }
+
+    .visit-card {
+      background: #fff;
+      border: 1px solid #f1f2f4;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .visit-label {
+      font-weight: 800;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .visit-number {
+      font-size: 32px;
+      font-weight: 900;
+      color: #c27803;
+      letter-spacing: -0.5px;
+    }
+
+    .visit-note {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    @media (min-width: 640px) {
+      .hero-buttons {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    .btn {
+      padding: 16px 32px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 8px 16px rgba(244, 183, 51, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #e5a726;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(244, 183, 51, 0.3);
+    }
+
+    .btn-cbt {
+      background: #303747;
+      color: white;
+      box-shadow: 0 8px 18px rgba(48, 55, 71, 0.2);
+    }
+
+    .btn-cbt:hover {
+      background: #202631;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(48, 55, 71, 0.28);
+    }
+
+    .btn-university {
+      background: linear-gradient(135deg, #6673F6, #5D9DFA);
+      color: white;
+      box-shadow: 0 8px 18px rgba(89, 108, 232, 0.24);
+    }
+
+    .btn-university:hover {
+      background: linear-gradient(135deg, #5967EF, #4F91F4);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(89, 108, 232, 0.34);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #111827;
+      border: 1px solid #e5e7eb;
+    }
+
+    .btn-secondary:hover {
+      background: #f9fafb;
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .dday-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff9ec;
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(244, 183, 51, 0.3);
+      min-width: 180px;
+    }
+
+    .dday-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dday-number {
+      font-size: 22px;
+      font-weight: 900;
+      color: #b45309;
+      letter-spacing: -0.5px;
+    }
+
+    .dday-time {
+      font-size: 11px;
+      color: #b45309;
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+
+    /* News Section */
+    .news-section {
+      margin-top: 80px;
+      margin-bottom: 60px;
+      padding: 0 24px;
+    }
+
+    .news-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 32px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #1f2937;
+    }
+
+    .news-icon {
+      font-size: 24px;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .news-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .news-card:hover {
+      box-shadow: 0 8px 20px rgba(244, 183, 51, 0.15);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .news-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(244, 183, 51, 0.1);
+      color: var(--accent);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .news-title {
+      font-weight: bold;
+      font-size: 15px;
+      color: #1f2937;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .news-summary {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 26px;
+    }
+
+    .news-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    .news-date {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .news-arrow {
+      color: #d1d5db;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .news-card:hover .news-arrow {
+      color: var(--accent);
+      transform: translateX(2px);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease-out;
+      position: relative;
+    }
+
+    .modal-header {
+      margin-bottom: 20px;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      padding: 6px 12px;
+      background: rgba(244, 183, 51, 0.1);
+      color: var(--accent);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1f2937;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .modal-date {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    .modal-body {
+      color: #4b5563;
+      line-height: 1.8;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #9ca3af;
+      transition: all 0.2s;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+
+    .modal-close:hover {
+      background: #f3f4f6;
+      color: #1f2937;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      header {
+        gap: 12px;
+      }
+
+      .header-bar {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "brand actions"
+          "nav nav"
+          "search search";
+        column-gap: 14px;
+        row-gap: 12px;
+      }
+
+      .header-actions {
+        width: auto;
+        justify-content: flex-end;
+      }
+
+      .header-search-row {
+        width: min(700px, 100%);
+      }
+
+      .dday-box {
+        flex: 0 0 auto;
+      }
+
+      nav.nav {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-bar {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "brand"
+          "nav"
+          "search"
+          "actions";
+        align-items: stretch;
+        row-gap: 10px;
+      }
+
+      .header-bar > .brand {
+        justify-self: start;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .header-search-row {
+        width: 100%;
+      }
+
+      .search-box {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        border-radius: 13px;
+        padding: 9px 13px;
+        gap: 7px;
+      }
+
+      .search-box > span {
+        font-size: 18px;
+      }
+
+      .search-box input {
+        font-size: 14px;
+        padding: 2px 0;
+      }
+
+      .dday-box {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-content {
+        padding: 20px;
+      }
+
+      .modal-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B7Q0KVYYH5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);} 
+  gtag('js', new Date());
+
+  gtag('config', 'G-B7Q0KVYYH5');
+</script>
+<link rel="stylesheet" href="/exam-archive.css"><link rel="stylesheet" href="/site-brand.css"><link rel="stylesheet" href="/exam-rankings.css"></head>
+<body>
+
+  <!-- 🔥 팝업 배너 -->
+<div id="banner-popup" class="popup-overlay hidden">
+  <div class="popup-box">
+    <button id="popup-close" class="popup-close">×</button>
+
+    <!-- 실제 배너 이미지 -->
+    <section id="examNotice"><img src="/Images/csat-2027-cheer-20261118.png" width="1122" height="1402" alt="2027 수능. 여기까지 달려온 너를 진심으로 응원해. 수능기출." fetchpriority="high" decoding="async"></section>
+
+    <!-- 오늘 하루 보지 않기 버튼 -->
+    <button id="today-hide" class="today-btn">오늘 하루 보지 않기</button>
+  </div>
+</div>
+
+  <header>
+    <div class="container header-bar">
+      <div class="brand">
+         <img src="/account-assets/site-logo-20261119.png" alt="logo">
+        <div class="brand-text">수능기출</div>
+      </div>
+
+      <nav class="nav" role="navigation" aria-label="주요메뉴">
+        <ul class="nav-list">
+          <!-- 고3 -->
+          <li class="nav-item" data-name="고3" tabindex="0">
+            <button class="nav-btn" aria-expanded="false" aria-controls="panel-g3">고3</button>
+            <div id="panel-g3" class="dropdown-panel" aria-hidden="true">
+              <div class="year-menu">
+                <div class="year-list">
+                  <div class="year-item" tabindex="0">2027학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2027_3.html">3월</a></div>
+                      <div><a href="2027_5.html">5월</a></div>
+                      <div><a href="2027_6.html">6월</a></div>
+                      <div><a href="2027_7.html">7월</a></div>
+                      <div><a href="2027_9.html">9월</a></div><div><a href="2027_10.html">10월</a></div><div><a href="2027_s.html">수능</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2026학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2026_6.html">6월</a></div>
+                      <div><a href="2026_9.html">9월</a></div>
+                      <div><a href="2026_s.html">수능</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2025학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2025_6.html">6월</a></div>
+                      <div><a href="2025_9.html">9월</a></div>
+                      <div><a href="2025_s.html">수능</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2024학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2024_6.html">6월</a></div>
+                      <div><a href="2024_9.html">9월</a></div>
+                      <div><a href="2024_s.html">수능</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2023학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2023_6.html">6월</a></div>
+                      <div><a href="2023_9.html">9월</a></div>
+                      <div><a href="2023_s.html">수능</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2022학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2022_6.html">6월</a></div>
+                      <div><a href="2022_9.html">9월</a></div>
+                      <div><a href="2022_s.html">수능</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2021학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2021_6.html">6월</a></div>
+                      <div><a href="2021_9.html">9월</a></div>
+                      <div><a href="2021_s.html">수능</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2020학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2020_6.html">6월</a></div>
+                      <div><a href="2020_9.html">9월</a></div>
+                      <div><a href="2020_s.html">수능</a></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 고2 -->
+          <li class="nav-item" data-name="고2" tabindex="0">
+            <button class="nav-btn" aria-expanded="false" aria-controls="panel-g2">고2</button>
+            <div id="panel-g2" class="dropdown-panel" aria-hidden="true">
+              <div class="year-menu">
+                <div class="year-list">
+                  <div class="year-item" tabindex="0">2026학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="026-3.html">3월</a></div>
+                      <div><a href="026-6.html">6월</a></div>
+                      <div><a href="026-9.html">9월</a></div><div><a href="026-10.html">10월</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2025학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="025-3.html">3월</a></div>
+                      <div><a href="025-6.html">6월</a></div>
+                      <div><a href="025-9.html">9월</a></div>
+                      <div><a href="025-10.html">10월</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2024학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="024-3.html">3월</a></div>
+                      <div><a href="024-6.html">6월</a></div>
+                      <div><a href="024-9.html">9월</a></div>
+                      <div><a href="024-10.html">10월</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2023학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="023-3.html">3월</a></div>
+                      <div><a href="023-6.html">6월</a></div>
+                      <div><a href="023-9.html">9월</a></div>
+                      <div><a href="023-10.html">10월</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2022학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="022-3.html">3월</a></div>
+                      <div><a href="022-6.html">6월</a></div>
+                      <div><a href="022-9.html">9월</a></div>
+                      <div><a href="022-10.html">10월</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2021학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="021-3.html">3월</a></div>
+                      <div><a href="021-6.html">6월</a></div>
+                      <div><a href="021-9.html">9월</a></div>
+                      <div><a href="021-10.html">10월</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2020학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="020-3.html">3월</a></div>
+                      <div><a href="020-6.html">6월</a></div>
+                      <div><a href="020-9.html">9월</a></div>
+                      <div><a href="020-10.html">10월</a></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 고1 -->
+          <li class="nav-item" data-name="고1" tabindex="0">
+            <button class="nav-btn" aria-expanded="false" aria-controls="panel-g1">고1</button>
+            <div id="panel-g1" class="dropdown-panel" aria-hidden="true">
+              <div class="year-menu">
+                <div class="year-list">
+                  <div class="year-item" tabindex="0">2026학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="26-3.html">3월</a></div>
+                      <div><a href="26-6.html">6월</a></div>
+                      <div><a href="26-9.html">9월</a></div><div><a href="26-10.html">10월</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2025학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="25-3.html">3월</a></div>
+                      <div><a href="25-6.html">6월</a></div>
+                      <div><a href="25-9.html">9월</a></div>
+                      <div><a href="25-10.html">10월</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2024학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="24-3.html">3월</a></div>
+                      <div><a href="24-6.html">6월</a></div>
+                      <div><a href="24-9.html">9월</a></div>
+                      <div><a href="24-10.html">10월</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2023학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="23-3.html">3월</a></div>
+                      <div><a href="23-6.html">6월</a></div>
+                      <div><a href="23-9.html">9월</a></div>
+                      <div><a href="23-10.html">10월</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2022학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="22-3.html">3월</a></div>
+                      <div><a href="22-6.html">6월</a></div>
+                      <div><a href="22-9.html">9월</a></div>
+                      <div><a href="22-10.html">10월</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2021학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="21-3.html">3월</a></div>
+                      <div><a href="21-6.html">6월</a></div>
+                      <div><a href="21-9.html">9월</a></div>
+                      <div><a href="21-10.html">10월</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2020학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="20-3.html">3월</a></div>
+                      <div><a href="20-6.html">6월</a></div>
+                      <div><a href="20-9.html">9월</a></div>
+                      <div><a href="20-10.html">10월</a></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 등급컷 -->
+          <li class="nav-item" data-name="등급컷" tabindex="0">
+            <button class="nav-btn" aria-expanded="false" aria-controls="panel-cuts">등급컷</button>
+            <div id="panel-cuts" class="dropdown-panel" aria-hidden="true">
+              <div class="year-menu">
+                <div class="year-list">
+                  <div class="year-item" tabindex="0">2026학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2026 고3 컷 년도 선택.html">고3(2027학년도)</a></div>
+                      <div><a href="2026 고2 컷 년도 선택.html">고2</a></div>
+                      <div><a href="2026 고1 컷 년도 선택.html">고1</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2025학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2025 고3 컷 년도 선택.html">고3(2026학년도)</a></div>
+                      <div><a href="2025 고2 컷 년도 선택.html">고2</a></div>
+                      <div><a href="2025 고1 컷 년도 선택.html">고1</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2024학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2024 고3 컷 년도 선택.html">고3(2025학년도)</a></div>
+                      <div><a href="2024 고2 컷 년도 선택.html">고2</a></div>
+                      <div><a href="2024 고1 컷 년도 선택.html">고1</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2023학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2023 고3 컷 년도 선택.html">고3(2024학년도)</a></div>
+                      <div><a href="2023 고2 컷 년도 선택.html">고2</a></div>
+                      <div><a href="2023 고1 컷 년도 선택.html">고1</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2022학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2022 고3 컷 년도 선택.html">고3(2023학년도)</a></div>
+                      <div><a href="2022 고2 컷 년도 선택.html">고2</a></div>
+                      <div><a href="2022 고1 컷 년도 선택.html">고1</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2021학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2021 고3 컷 년도 선택.html">고3(2022학년도)</a></div>
+                      <div><a href="2021 고2 컷 년도 선택.html">고2</a></div>
+                      <div><a href="2021 고1 컷 년도 선택.html">고1</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2020학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2020 고3 컷 년도 선택.html">고3(2021학년도)</a></div>
+                      <div><a href="2020 고2 컷 년도 선택.html">고2</a></div>
+                      <div><a href="2020 고1 컷 년도 선택.html">고1</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">2019학년도
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="2019 고3 컷 년도 선택.html">고3(2020학년도)</a></div>
+                      <div><a href="2019 고2 컷 년도 선택.html">고2</a></div>
+                      <div><a href="2019 고1 컷 년도 선택.html">고1</a></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 역대 난이도 -->
+          <li class="nav-item" data-name="오답률" tabindex="0">
+            <button class="nav-btn" aria-expanded="false" aria-controls="panel-wrongs">역대 난이도</button>
+            <div id="panel-wrongs" class="dropdown-panel" aria-hidden="true">
+              <div class="year-menu">
+                <div class="year-list">
+                  <div class="year-item" tabindex="0">국어
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="고3 국어 난이도 top10.html">고3</a></div>
+                      <div><a href="고2 국어 난이도 top10.html">고2</a></div>
+                      <div><a href="고1 국어 난이도 top10.html">고1</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">수학
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="고3 수학 난이도 top10.html">고3</a></div>
+                      <div><a href="고2 수학 난이도 top10.html">고2</a></div>
+                      <div><a href="고1 수학 난이도 top10.html">고1</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">영어
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="고3 영어 난이도 top10.html">고3</a></div>
+                      <div><a href="고2 영어 난이도 top10.html">고2</a></div>
+                      <div><a href="고1 영어 난이도 top10.html">고1</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">한국사
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="고3 한국사 난이도 top10.html">고3</a></div>
+                      <div><a href="고2 한국사 난이도 top10.html">고2</a></div>
+                      <div><a href="고1 한국사 난이도 top10.html">고1</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">과학탐구
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="고3 과탐 난이도top10.html">고3</a></div>
+                      <div><a href="고2 과탐 난이도 top10.html">고2</a></div>
+                      <div><a href="고1 과탐 난이도 top10.html">고1</a></div>
+                    </div>
+                  </div>
+                  <div class="year-item" tabindex="0">사회탐구
+                    <div class="submenu" aria-hidden="true">
+                      <div><a href="고3 사탐 난이도top10.html">고3</a></div>
+                      <div><a href="고2 사탐 난이도 top10.html">고2</a></div>
+                      <div><a href="고1 사탐 난이도 top10.html">고1</a></div>
+                    </div>
+                  </div>
+                <div class="year-item" tabindex="0">직업탐구<div class="submenu" aria-hidden="true"><div><a href="고3 직탐 난이도 top10.html">고3</a></div><div><a href="고2 직탐 난이도 top10.html">고2</a></div></div></div><div class="year-item" tabindex="0">제2외국어/한문<div class="submenu" aria-hidden="true"><div><a href="고3 제2외국어 난이도 top10.html">고3</a></div><div><a href="고2 제2외국어 난이도 top10.html">고2</a></div></div></div></div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 문의사항 -->
+          <li class="nav-item" data-name="문의사항" tabindex="0">
+            <button class="nav-btn" aria-expanded="false" aria-controls="panel-ask">커뮤니티/문의사항</button>
+            <div id="panel-ask" class="dropdown-panel" aria-hidden="true">
+              <a href="자주 묻는 질문.html">자주 묻는 질문</a>
+              <a href="질문 게시판.html">질문 게시판</a>
+              <a href="수험채팅방.html">수험채팅방</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="dday-box" aria-live="polite">
+          <div>
+            <div class="dday-label" id="dday-label">📅 2027학년도 수능</div>
+            <div class="dday-time" id="dday-time">--:--:--</div>
+          </div>
+          <div class="dday-number" id="dday">D-000</div>
+        </div>
+      </div>
+
+      <div class="header-search-row">
+        <div class="search-box" aria-expanded="false" aria-haspopup="listbox">
+          <span aria-hidden="true">🔍</span>
+          <input id="search-input" type="text" placeholder="학년·연도·월·과목·등급컷 검색" aria-label="자료 검색" autocomplete="off" />
+          <div id="search-results" class="search-results" role="listbox"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="quick-panel" class="quick-panel" role="status" aria-live="polite" aria-hidden="true">
+      <div class="quick-panel__label">고3 · 고2 · 고1 자료, 그리고 검색으로 원하는 기출을 바로 찾을 수 있어요.</div>
+      <div class="quick-panel__buttons">
+        <button class="quick-chip" data-target-grade="고3">고3</button>
+        <button class="quick-chip" data-target-grade="고2">고2</button>
+        <button class="quick-chip" data-target-grade="고1">고1</button>
+      </div>
+      <button id="quick-panel-close" class="quick-close" aria-label="빠른 이동 안내 닫기">닫기</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero">
+      <div class="hero-tag">
+        2027학년도 수능 자료 업데이트 완료
+      </div>
+      
+      <h1>
+        수능 기출<br />
+        나만의 아카이브
+        
+      </h1>
+
+      <p>
+        역대 모의고사, 수능 기출 문제부터 상세한 해설까지.<br />
+        수험생을 위한 가장 완벽한 아카이브를 만나보세요.
+      </p>
+
+      <div class="hero-buttons">
+        <button id="quick-access-btn" class="btn btn-primary" aria-expanded="false" aria-controls="quick-panel">기출문제 바로가기 →</button>
+        <a href="/mixed-cbt" class="btn btn-cbt">CBT 풀기 →</a>
+        <a href="https://universitypredict-migration.myhtml1231.workers.dev/" class="btn btn-university">대학 예측하기 →</a>
+      </div>
+
+<!-- 🔥 오류 신고 버튼 (가운데 아래 배치) -->
+<div class="error-report-wrapper">
+  <a href="error-report.html" class="btn btn-danger">
+    🚨 오류 신고
+  </a>
+</div>
+
+
+      <div class="visit-stats" aria-live="polite">
+        <div class="visit-card">
+          <div class="visit-label">오늘 방문자</div>
+          <div class="visit-number" id="visit-today">-</div>
+          <div class="visit-note">이 브라우저에서 자동 집계됩니다.</div>
+        </div>
+        <div class="visit-card">
+          <div class="visit-label">한 달 누적</div>
+          <div class="visit-number" id="visit-month">-</div>
+          <div class="visit-note" id="visit-month-label">이번 달 누적 방문</div>
+        </div>
+      </div>
+
+      <div id="hero-guide" class="hero-guide" role="status" aria-live="polite">
+        <div class="hero-guide-icon" aria-hidden="true">ℹ️</div>
+        <div class="hero-guide-body">
+          <div class="hero-guide-strong">고3 · 고2 · 고1 기출을 빠르게 찾으세요!</div>
+          <div>상단 탐색 메뉴에서 학년을 선택하거나, 오른쪽 상단 검색창에 원하는 학년·과목을 입력하면 기출문제를 바로 찾을 수 있어요.</div>
+          <div>필요한 자료를 찾으신 뒤 검색 결과를 클릭하면 해당 페이지로 이동합니다.</div>
+        </div>
+        <button id="hero-guide-close" class="hero-guide-close" aria-label="안내 메시지 닫기">×</button>
+      </div>
+    </div>
+
+    <!-- News Section -->
+    <div class="news-section">
+      <div class="news-header">
+        <span class="news-icon">📰</span>
+        <span>학습 가이드</span>
+      </div>
+
+
+      <div class="news-grid"><a class="news-card" href="/guides/cbt" style="color:inherit;text-decoration:none"><div><div class="news-tag">학습 가이드</div><div class="news-title">기출 CBT 사용법</div><div class="news-summary">과목과 출처를 고르고, 답안 제출 후 오답을 복습하는 순서를 안내합니다.</div></div><div class="news-footer"><span>읽어보기</span><span class="news-arrow" aria-hidden="true">→</span></div></a><a class="news-card" href="/guides/review" style="color:inherit;text-decoration:none"><div><div class="news-tag">학습 가이드</div><div class="news-title">오답을 다음 풀이로 연결하기</div><div class="news-summary">개념 부족, 조건 누락, 계산 실수를 구분해 재풀이할 기준을 만듭니다.</div></div><div class="news-footer"><span>읽어보기</span><span class="news-arrow" aria-hidden="true">→</span></div></a><a class="news-card" href="/guides/focus" style="color:inherit;text-decoration:none"><div><div class="news-tag">학습 가이드</div><div class="news-title">공부 시간보다 집중의 밀도</div><div class="news-summary">운영자가 정리한 집중 학습에 대한 경험과 학습 점검 방법입니다.</div></div><div class="news-footer"><span>읽어보기</span><span class="news-arrow" aria-hidden="true">→</span></div></a><a class="news-card" href="/guides/subjects" style="color:inherit;text-decoration:none"><div><div class="news-tag">학습 가이드</div><div class="news-title">국어·수학·영어 학습 노트</div><div class="news-summary">운영자가 정리한 과목별 기출 학습 경험을 읽어보세요.</div></div><div class="news-footer"><span>읽어보기</span><span class="news-arrow" aria-hidden="true">→</span></div></a></div>
+    </div>
+  </main><footer class="site-footer"><a href="/about">서비스 소개</a><a href="/guides">학습 가이드</a><a href="/account/privacy">개인정보 안내</a><a href="/account/terms">이용약관</a><a href="/질문%20게시판.html">문의</a></footer>
+
+<script>
+  const KST_OFFSET = 9 * 60 * 60 * 1000;
+
+  function getKstNow() {
+    const now = new Date();
+    const utcTime = now.getTime() + now.getTimezoneOffset() * 60000;
+    return new Date(utcTime + KST_OFFSET);
+  }
+</script>
+
+  
+
+<!-- Visitor counting is injected centrally by the account Worker. -->
+
+<script>
+
+  const popup = document.getElementById("banner-popup");
+const closeBtn = document.getElementById("popup-close");
+const todayBtn = document.getElementById("today-hide");
+
+const KEY = "popup-hide-today";
+
+// 페이지 로드 시
+window.addEventListener("load", () => {
+  const saved = localStorage.getItem(KEY);
+  const today = new Date().toISOString().slice(0,10);
+
+  if (saved !== today) {
+    popup.classList.remove("hidden");
+  }
+});
+
+// X 버튼
+closeBtn.onclick = () => popup.classList.add("hidden");
+
+// 오늘 하루 보지 않기
+todayBtn.onclick = () => {
+  const today = new Date().toISOString().slice(0,10);
+  localStorage.setItem(KEY, today);
+  popup.classList.add("hidden");
+};
+
+// 바깥 클릭하면 닫기
+popup.addEventListener("click", e => {
+  if (e.target === popup) popup.classList.add("hidden");
+});
+
+    
+
+
+    let navItems = [];
+
+    const ensureNavItems = () => {
+      if (!navItems.length) {
+        navItems = Array.from(document.querySelectorAll(".nav-item"));
+      }
+    };
+
+    const closeNavItem = (nav) => {
+      nav.classList.remove("open");
+      nav.querySelector(".nav-btn")?.setAttribute("aria-expanded", "false");
+      nav.querySelector(".dropdown-panel")?.setAttribute("aria-hidden", "true");
+      nav.querySelectorAll(".year-item.active").forEach(y => y.classList.remove("active"));
+    };
+
+    const openNavItem = (nav) => {
+      ensureNavItems();
+      navItems.forEach(n => {
+        if (n !== nav) closeNavItem(n);
+      });
+      nav.classList.add("open");
+      nav.querySelector(".nav-btn")?.setAttribute("aria-expanded", "true");
+      nav.querySelector(".dropdown-panel")?.setAttribute("aria-hidden", "false");
+    };
+
+    const openNavItemByName = (name) => {
+      ensureNavItems();
+      const target = navItems.find(n => n.dataset.name === name);
+      if (target) {
+        openNavItem(target);
+        target.querySelector(".nav-btn")?.focus();
+      }
+    };
+
+
+
+    const getExamDate = () => ({examDate:new Date('2027-11-18T00:00:00+09:00'),academicYear:2028});
+    const padTime = value => String(value).padStart(2,'0');
+    const updateDDay = () => {
+      const now=new Date(),{examDate,academicYear}=getExamDate();
+      const day=new Date(now.getTime()+9*3600000).toISOString().slice(0,10);
+      const diffMs=Math.max(0,examDate.getTime()-now.getTime()),totalSeconds=Math.floor(diffMs/1000);
+      const daysLeft=Math.max(0,Math.round((Date.parse('2027-11-18T00:00:00Z')-Date.parse(day+'T00:00:00Z'))/86400000));
+      document.getElementById('dday-label').textContent='📅 '+academicYear+'학년도 수능';
+      document.getElementById('dday').textContent=day==='2027-11-18'?'D-DAY':day>'2027-11-18'?'수고했어요':'D-'+daysLeft;
+      document.getElementById('dday-time').textContent=day>='2027-11-18'?'수험생 여러분을 응원해요':padTime(Math.floor(totalSeconds%86400/3600))+':'+padTime(Math.floor(totalSeconds%3600/60))+':'+padTime(totalSeconds%60);
+      setTimeout(updateDDay,1000-now.getMilliseconds());
+    };
+
+
+
+     
+
+
+
+
+
+    function formatStatNumber(value = 0) {
+      try {
+        return Number(value).toLocaleString("ko-KR");
+      } catch (e) {
+        return value;
+      }
+    }
+
+
+
+
+
+    // Dropdown interactions
+    document.addEventListener("DOMContentLoaded", () => {
+
+
+      navItems = Array.from(document.querySelectorAll(".nav-item"));
+      navItems.forEach(nav => {
+        const btn = nav.querySelector(".nav-btn");
+        const panel = nav.querySelector(".dropdown-panel");
+        if (!panel || !btn) return;
+        let panelTimer = null;
+
+        const openPanel = () => {
+          clearTimeout(panelTimer);
+          openNavItem(nav);
+        };
+
+        const closePanel = (delay = 120) => {
+          clearTimeout(panelTimer);
+          panelTimer = setTimeout(() => {
+            closeNavItem(nav);
+          }, delay);
+        };
+
+        nav.addEventListener("mouseenter", openPanel);
+        nav.addEventListener("mouseleave", () => closePanel(120));
+        panel.addEventListener("mouseenter", openPanel);
+        panel.addEventListener("mouseleave", () => closePanel(120));
+
+        btn.addEventListener("focus", openPanel);
+        panel.addEventListener("focusin", openPanel);
+        panel.addEventListener("focusout", (e) => {
+          const to = e.relatedTarget;
+          if (!nav.contains(to)) closePanel(0);
+        });
+
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          openPanel();
+        });
+      });
+
+      const yearItems = document.querySelectorAll(".year-item");
+      yearItems.forEach(item => {
+        const submenu = item.querySelector(".submenu");
+        if (!submenu) return;
+        let hideTimer = null;
+
+        const open = () => {
+          clearTimeout(hideTimer);
+          const siblings = item.parentElement.querySelectorAll(".year-item");
+          siblings.forEach(s => { if (s !== item) s.classList.remove("active"); });
+          item.classList.add("active");
+          submenu.setAttribute("aria-hidden", "false");
+        };
+
+        const close = (delay = 120) => {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => {
+            if (!item.matches(":hover") && !submenu.matches(":hover") && document.activeElement !== item && !submenu.contains(document.activeElement)) {
+              item.classList.remove("active");
+              submenu.setAttribute("aria-hidden", "true");
+            }
+          }, delay);
+        };
+
+        item.addEventListener("mouseenter", open);
+        item.addEventListener("focusin", open);
+        item.addEventListener("mouseleave", () => close(120));
+        item.addEventListener("focusout", () => close(120));
+
+        submenu.addEventListener("mouseenter", open);
+        submenu.addEventListener("mouseleave", () => close(120));
+        submenu.querySelectorAll("a").forEach(a => {
+          a.addEventListener("focus", open);
+          a.addEventListener("blur", () => close(120));
+        });
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          navItems.forEach(closeNavItem);
+          hideQuickPanel();
+          closeSearch();
+        }
+      });
+    });
+
+    // 검색 기능
+    const searchInput = document.getElementById("search-input");
+    const searchResults = document.getElementById("search-results");
+    let searchIndex = [];
+
+    const stripKeywords = (value = "") => value
+      .toString()
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/Ⅰ/g, "1")
+      .replace(/Ⅱ/g, "2")
+      .replace(/학년도|년도|학년|년|월|모의평가|학력평가|모의고사|모평|학평|모고/g, "")
+      .replace(/[·ㆍ._/\\,\-]+/g, "")
+      .replace(/\s+/g, "")
+      .trim();
+
+    const HANGUL_BASE = 0xac00;
+    const HANGUL_LAST = 0xd7a3;
+    const CHOSUNG_LIST = [
+      "ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ",
+      "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"
+    ];
+
+    const getInitials = (value = "") => {
+      let initials = "";
+      for (const char of value.toString()) {
+        const code = char.charCodeAt(0);
+        if (code < HANGUL_BASE || code > HANGUL_LAST) continue;
+        const chosungIndex = Math.floor((code - HANGUL_BASE) / (21 * 28));
+        const chosung = CHOSUNG_LIST[chosungIndex];
+        if (chosung) {
+          initials += chosung;
+        }
+      }
+      return initials;
+    };
+
+    const normalizeSubjectKey = (value = "") => value
+      .toString()
+      .normalize("NFKC")
+      .trim()
+      .replace(/II$/i, "2")
+      .replace(/I$/i, "1")
+      .replace(/Ⅰ/g, "1")
+      .replace(/Ⅱ/g, "2")
+      .replace(/[·ㆍ.\s]/g, "");
+
+    const subjectKeywordMap = {
+      "국어": ["국어"],
+      "수학": ["수학"],
+      "영어": ["영어"],
+      "한국사": ["한국사", "국사"],
+      "통합사회": ["통합사회", "통사", "사회", "사탐"],
+      "통합과학": ["통합과학", "통과", "과학", "과탐"],
+      "사회문화": ["사회문화", "사문"],
+      "생활과윤리": ["생활과윤리", "생윤"],
+      "윤리와사상": ["윤리와사상", "윤사"],
+      "정치와법": ["정치와법", "정법"],
+      "세계지리": ["세계지리", "세지"],
+      "한국지리": ["한국지리", "한지"],
+      "동아시아사": ["동아시아사", "동사", "동아사"],
+      "세계사": ["세계사", "세사"],
+      "경제": ["경제"],
+      "언어와매체": ["언어와매체", "언매"],
+      "화법과작문": ["화법과작문", "화작"],
+      "확률과통계": ["확률과통계", "확통"],
+      "미적분": ["미적분", "미적"],
+      "기하": ["기하"],
+      "물리학": ["물리학", "물리"],
+      "물리학1": ["물리학1", "물리1", "물1", "물리"],
+      "물리학2": ["물리학2", "물리2", "물2"],
+      "화학": ["화학"],
+      "화학1": ["화학1", "화1"],
+      "화학2": ["화학2", "화2"],
+      "생명과학": ["생명과학", "생명", "생과"],
+      "생명과학1": ["생명과학1", "생명1", "생과1", "생1"],
+      "생명과학2": ["생명과학2", "생명2", "생과2", "생2"],
+      "지구과학": ["지구과학", "지과"],
+      "지구과학1": ["지구과학1", "지과1", "지1"],
+      "지구과학2": ["지구과학2", "지과2", "지2"]
+    };
+
+    const getSubjectKeywords = (subject = "") => {
+      const original = subject.toString().trim();
+      const key = normalizeSubjectKey(original);
+      const aliases = subjectKeywordMap[key] ?? [key];
+      const keywords = new Set([original, key, ...aliases]);
+
+      [...keywords].forEach(keyword => {
+        const initials = getInitials(keyword);
+        if (initials) keywords.add(initials);
+      });
+
+      return [...keywords].filter(Boolean);
+    };
+
+    const getYearVariants = (year = "") => {
+      const normalized = year.toString();
+      const variants = new Set([normalized]);
+      const trimmed = normalized.replace(/^20/, "");
+      if (trimmed && trimmed !== normalized) {
+        variants.add(trimmed);
+        variants.add(trimmed.padStart(3, "0"));
+      }
+      return Array.from(variants);
+    };
+
+    const getMonthKeywords = (month = "") => {
+      if (month === "수능") {
+        return ["수능", "본수능", "11", "11월"];
+      }
+      return [month, `${month}월`, `${month}모`, `${month}평`, `${month}모평`, `${month}학평`];
+    };
+
+    const buildHaystack = (item) => {
+      const parts = [item.grade, item.type || "", item.label || "", item.keywords || ""];
+
+      getYearVariants(item.year).forEach(variant => {
+        parts.push(variant, `${variant}학년도`, `${variant}년`);
+      });
+
+      getMonthKeywords(item.month).forEach(keyword => parts.push(keyword));
+
+      getSubjectKeywords(item.subject).forEach(keyword => parts.push(keyword));
+
+      return stripKeywords(parts.join(" "));
+    };
+
+    const closeSearch = () => {
+      searchResults.classList.remove("open");
+      document.querySelector(".search-box")?.setAttribute("aria-expanded", "false");
+    };
+
+    const heroGuide = document.getElementById("hero-guide");
+    const heroGuideClose = document.getElementById("hero-guide-close");
+    const quickAccessBtn = document.getElementById("quick-access-btn");
+    const quickPanel = document.getElementById("quick-panel");
+    const quickPanelClose = document.getElementById("quick-panel-close");
+    const quickChips = document.querySelectorAll(".quick-chip");
+    let heroGuideTimer = null;
+
+    const hideHeroGuide = () => {
+      heroGuide?.classList.remove("show");
+      if (heroGuideTimer) {
+        clearTimeout(heroGuideTimer);
+        heroGuideTimer = null;
+      }
+    };
+
+    const showHeroGuide = () => {
+      if (!heroGuide) return;
+      heroGuide.classList.add("show");
+      if (heroGuideTimer) clearTimeout(heroGuideTimer);
+      heroGuideTimer = setTimeout(() => {
+        hideHeroGuide();
+      }, 8000);
+    };
+
+    const showQuickPanel = () => {
+      quickPanel?.classList.add("open");
+      quickPanel?.setAttribute("aria-hidden", "false");
+      quickAccessBtn?.setAttribute("aria-expanded", "true");
+    };
+
+    const hideQuickPanel = () => {
+      quickPanel?.classList.remove("open");
+      quickPanel?.setAttribute("aria-hidden", "true");
+      quickAccessBtn?.setAttribute("aria-expanded", "false");
+    };
+
+    const toggleQuickPanel = () => {
+      if (quickPanel?.classList.contains("open")) {
+        hideQuickPanel();
+      } else {
+        showQuickPanel();
+      }
+    };
+
+    quickAccessBtn?.addEventListener("click", () => {
+      toggleQuickPanel();
+      showHeroGuide();
+    });
+
+    quickPanelClose?.addEventListener("click", () => {
+      hideQuickPanel();
+    });
+
+    quickChips.forEach(btn => {
+      btn.addEventListener("click", () => {
+        showQuickPanel();
+        openNavItemByName(btn.dataset.targetGrade);
+      });
+    });
+
+    document.addEventListener("click", e => {
+      if (quickPanel && quickPanel.classList.contains("open")) {
+        const clickedInside = quickPanel.contains(e.target) || quickAccessBtn?.contains(e.target);
+        if (!clickedInside) {
+          hideQuickPanel();
+        }
+      }
+    });
+
+    heroGuideClose?.addEventListener("click", () => {
+      hideHeroGuide();
+    });
+
+    const openSearch = () => {
+      if (!searchResults.classList.contains("open")) {
+        searchResults.classList.add("open");
+        document.querySelector(".search-box")?.setAttribute("aria-expanded", "true");
+      }
+    };
+
+    const SEARCH_ALIASES = (() => {
+      const map = new Map();
+      Object.entries(subjectKeywordMap).forEach(([canonical, aliases]) => {
+        [canonical, ...aliases].forEach(alias => map.set(stripKeywords(alias), canonical));
+      });
+      return map;
+    })();
+
+    const levenshtein = (a = "", b = "") => {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) {
+        const cur = [i];
+        for (let j = 1; j <= b.length; j++) {
+          cur[j] = Math.min(
+            cur[j - 1] + 1,
+            prev[j] + 1,
+            prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+          );
+        }
+        for (let j = 0; j < cur.length; j++) prev[j] = cur[j];
+      }
+      return prev[b.length];
+    };
+
+    const tokenizeQuery = (query = "") => {
+      let source = query
+        .normalize("NFKC")
+        .replace(/Ⅰ/g, "1")
+        .replace(/Ⅱ/g, "2")
+        .toLowerCase();
+
+      const tokens = [];
+      const take = (regex, type, transform = value => value) => {
+        source = source.replace(regex, (...args) => {
+          const value = transform(args[0], ...args.slice(1));
+          if (value) tokens.push({ value: stripKeywords(value), type, raw: args[0] });
+          return " ";
+        });
+      };
+
+      take(/고\s*([123])/g, "grade", (_, n) => `고${n}`);
+      take(/(20\d{2})\s*(?:학년도|년도|년)?/g, "year", (_, y) => y);
+      take(/(^|\s)(\d{2})(?=\s|$)/g, "number", (_, lead, n) => n);
+      take(/(\d{1,2})\s*(?:월|모평|학평|모고|모|평)/g, "month", (_, n) => n);
+      take(/수능|본수능/g, "month", () => "수능");
+
+      source
+        .replace(/[\-_/.,·ㆍ]+/g, " ")
+        .split(/\s+/)
+        .filter(Boolean)
+        .forEach(raw => {
+          const value = stripKeywords(raw);
+          if (value) tokens.push({ value, type: "text", raw });
+        });
+
+      // 붙여 쓴 과목 약어도 인식 (예: 26고29평통사)
+      const compact = stripKeywords(query);
+      [...SEARCH_ALIASES.keys()]
+        .filter(alias => alias.length >= 2 && compact.includes(alias))
+        .forEach(alias => {
+          if (!tokens.some(t => t.value === alias)) tokens.push({ value: alias, type: "subject", raw: alias });
+        });
+
+      // 26, 25 같은 두 자리 연도는 13 이상일 때 연도로 간주
+      tokens.forEach(token => {
+        if (token.type === "number" && /^\d{2}$/.test(token.value)) {
+          const n = Number(token.value);
+          token.type = n >= 13 ? "year" : "month";
+        }
+      });
+
+      const seen = new Set();
+      return tokens.filter(token => {
+        const key = `${token.type}:${token.value}`;
+        if (!token.value || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    };
+
+    const getItemFields = item => {
+      const grade = new Set([stripKeywords(item.grade)]);
+      const years = new Set();
+      getYearVariants(item.year).forEach(v => years.add(stripKeywords(v)));
+
+      // 고3은 학년도와 실제 시행연도 둘 다 검색 가능 (2027학년도 9평 = 2026년 9평)
+      if (item.grade === "고3" && /^20\d{2}$/.test(String(item.year))) {
+        const calendarYear = String(Number(item.year) - 1);
+        getYearVariants(calendarYear).forEach(v => years.add(stripKeywords(v)));
+      }
+
+      const months = new Set(getMonthKeywords(item.month).map(stripKeywords));
+      const subjects = new Set(getSubjectKeywords(item.subject).map(stripKeywords));
+      const itemCanonicalSubject = SEARCH_ALIASES.get(stripKeywords(item.subject));
+      if (itemCanonicalSubject) {
+        getSubjectKeywords(itemCanonicalSubject).map(stripKeywords).forEach(value => subjects.add(value));
+      }
+      const keywords = new Set(
+        [item.type || "", item.label || "", item.keywords || ""]
+          .join(" ")
+          .split(/\s+/)
+          .map(stripKeywords)
+          .filter(Boolean)
+      );
+      const all = new Set([...grade, ...years, ...months, ...subjects, ...keywords]);
+
+      return { grade, years, months, subjects, keywords, all };
+    };
+
+    const bestTextMatch = (token, values, allowTypo = false) => {
+      let best = 0;
+      for (const value of values) {
+        if (!value) continue;
+        if (token === value) best = Math.max(best, 100);
+        else if (value.startsWith(token) || token.startsWith(value)) best = Math.max(best, 72);
+        else if (value.includes(token) || token.includes(value)) best = Math.max(best, 52);
+        else if (allowTypo && token.length >= 3 && value.length >= 3 && levenshtein(token, value) <= 1) best = Math.max(best, 34);
+      }
+      return best;
+    };
+
+    const matchTokenToItem = (token, fields) => {
+      if (token.type === "grade") {
+        return { score: bestTextMatch(token.value, fields.grade), reason: "학년" };
+      }
+      if (token.type === "year") {
+        let value = token.value;
+        if (/^\d{2}$/.test(value)) value = `20${value}`;
+        const normalizedYear = stripKeywords(value);
+        return { score: fields.years.has(normalizedYear) ? 100 : 0, reason: "연도" };
+      }
+      if (token.type === "month") {
+        return { score: bestTextMatch(token.value, fields.months), reason: "월" };
+      }
+
+      const subjectScore = bestTextMatch(token.value, fields.subjects, true);
+      if (subjectScore) return { score: subjectScore + 20, reason: subjectScore <= 34 ? "유사 과목" : "과목" };
+
+      return { score: bestTextMatch(token.value, fields.all, false), reason: "키워드" };
+    };
+
+    const escapeHtml = value => value.toString()
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+
+    let activeSearchIndex = -1;
+
+    const setActiveSearchResult = index => {
+      const links = [...searchResults.querySelectorAll("a.search-result-item")];
+      if (!links.length) {
+        activeSearchIndex = -1;
+        return;
+      }
+      activeSearchIndex = Math.max(0, Math.min(index, links.length - 1));
+      links.forEach((link, i) => {
+        link.classList.toggle("active", i === activeSearchIndex);
+        link.setAttribute("aria-selected", i === activeSearchIndex ? "true" : "false");
+      });
+      links[activeSearchIndex].scrollIntoView({ block: "nearest" });
+    };
+
+    const renderResults = query => {
+      const trimmed = query.trim();
+      activeSearchIndex = -1;
+      if (!trimmed) {
+        searchResults.innerHTML = "";
+        closeSearch();
+        return;
+      }
+
+      const tokens = tokenizeQuery(trimmed);
+      if (!tokens.length) {
+        searchResults.innerHTML = `<div class="search-empty">검색어를 조금 더 구체적으로 입력해주세요.</div>`;
+        openSearch();
+        return;
+      }
+
+      const matched = searchIndex
+        .map((item, index) => {
+          const fields = getItemFields(item);
+          const matches = tokens.map(token => matchTokenToItem(token, fields));
+          const allMatched = matches.every(match => match.score > 0);
+          if (!allMatched) return null;
+
+          const exactCompact = buildHaystack(item).includes(stripKeywords(trimmed)) ? 120 : 0;
+          const score = matches.reduce((sum, match) => sum + match.score, 0) + exactCompact;
+          const reasons = [...new Set(matches.map(match => match.reason))];
+          return { item, score, reasons, index };
+        })
+        .filter(Boolean)
+        .sort((a, b) => {
+          const yearA = Number(a.item.year) || 0;
+          const yearB = Number(b.item.year) || 0;
+          return b.score - a.score || yearB - yearA || a.index - b.index;
+        })
+        .slice(0, 20);
+
+      if (!matched.length) {
+        searchResults.innerHTML = `
+          <div class="search-summary">모든 조건이 일치하는 자료가 없어요.</div>
+          <div class="search-empty">예: <b>고2 2026 9월 영어</b>, <b>26 고3 9평 언매</b>, <b>통사</b>, <b>물1</b></div>
+        `;
+        openSearch();
+        return;
+      }
+
+      searchResults.innerHTML = `
+        <div class="search-summary"><b>${matched.length}개</b> 결과 · 입력한 조건을 모두 만족하는 자료부터 표시합니다.</div>
+        ${matched.map(({ item, reasons }) => {
+          const monthLabel = item.month === "수능" ? "수능" : (item.month === "전체" ? "전체 회차" : `${item.month}월`);
+          const resultLabel = item.label || item.subject;
+          return `
+            <a class="search-result-item" href="${escapeHtml(item.url)}" role="option" aria-selected="false">
+              <div class="search-result-title">
+                <span class="search-badge">${escapeHtml(item.grade)}</span>
+                ${item.type ? `<span class="search-badge search-badge--type">${escapeHtml(item.type)}</span>` : ""}
+                <span>${escapeHtml(item.year)} · ${escapeHtml(monthLabel)}</span>
+              </div>
+              <div class="search-result-sub">${escapeHtml(resultLabel)}</div>
+              <div class="search-result-meta">${reasons.join(" · ")} 일치</div>
+            </a>
+          `;
+        }).join("")}
+      `;
+
+      openSearch();
+    };
+
+    if (searchInput && searchResults) {
+      fetch("search-index.json")
+        .then(res => {
+          if (!res.ok) throw new Error("search index load failed");
+          return res.json();
+        })
+        .then(data => {
+          searchIndex = data;
+        })
+        .catch(() => {
+          searchResults.innerHTML = `<div class="search-empty">검색 인덱스를 불러오지 못했습니다.</div>`;
+        });
+
+      let searchTimer = null;
+      searchInput.addEventListener("input", e => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => renderResults(e.target.value), 70);
+      });
+
+      searchInput.addEventListener("focus", e => {
+        if (e.target.value) renderResults(e.target.value);
+      });
+
+      searchInput.addEventListener("keydown", e => {
+        const links = [...searchResults.querySelectorAll("a.search-result-item")];
+        if (e.key === "Escape") {
+          closeSearch();
+          activeSearchIndex = -1;
+        } else if (e.key === "ArrowDown" && links.length) {
+          e.preventDefault();
+          setActiveSearchResult(activeSearchIndex < 0 ? 0 : activeSearchIndex + 1);
+        } else if (e.key === "ArrowUp" && links.length) {
+          e.preventDefault();
+          setActiveSearchResult(activeSearchIndex < 0 ? links.length - 1 : activeSearchIndex - 1);
+        } else if (e.key === "Enter") {
+          const target = activeSearchIndex >= 0 ? links[activeSearchIndex] : links[0];
+          if (target) {
+            e.preventDefault();
+            target.click();
+          }
+        }
+      });
+
+      document.addEventListener("click", e => {
+        if (!document.querySelector(".search-box")?.contains(e.target)) {
+          closeSearch();
+          activeSearchIndex = -1;
+        }
+      });
+    }
+
+    updateDDay();
+  </script>
+
+</body>
+</html>
